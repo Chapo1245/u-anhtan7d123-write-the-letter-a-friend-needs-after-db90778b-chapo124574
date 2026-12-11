@@ -1,41 +1,26 @@
-#!/usr/bin/env python3
-"""Write the Letter a Friend Needs After Their First Crypto Mistake.
+"""Write one short letter to a friend after their first crypto mistake.
 
-One short, warm letter (585 chars, under the 700 cap) to a friend who just
-made their first crypto mistake: one honest lesson, real encouragement.
-Writes the letter to /output/entry.txt (or $OUTPUT_DIR/entry.txt).
-Stdlib only, no network, deterministic.
+The program writes a single letter (under the 700-character cap) to
+``entry.txt`` inside the output directory named by ``OUTPUT_DIR``
+(default ``/output``).
 """
 
 import os
+from pathlib import Path
 
-LETTER = (
-    "Hey. So you bought that coin because three strangers in a group chat "
-    "kept shouting \"moon\" \u2014 and by morning it was down half. "
-    "I know that hollow feeling; I bought my first coin the same way, "
-    "on someone else's excitement. "
-    "The one lesson it taught me: never buy without one reason of your own, "
-    "written down in a sentence. "
-    "If you can't say why in your own words, you don't buy. "
-    "That's the whole rule. "
-    "The money's gone, but nobody can take that rule from you now. "
-    "You're not foolish for trusting people \u2014 you just needed your own "
-    "reason first. "
-    "Next one, we'll pick it together, slowly. \u2014 Me"
-)
+LETTER = """Dear Ana,
+
+You told me you checked that chart eleven times during dinner, and I laughed because I recognised myself. My first coin took $90 and, worse, a whole weekend: I refreshed it in the supermarket queue, at red lights, before I had even said good morning. The lesson I kept is simple: if an amount is big enough to steal your attention, it is too big. Shrink it until a red day is just a red day, not a verdict on you. You have not failed at this; you have found your real size, and that is useful knowledge. Put the phone in another room tonight. I will bring tea, and we will look at it together tomorrow, once.
+
+— R"""
 
 
 def main() -> None:
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    text = LETTER
-    assert 1 <= len(text) <= 700, f"letter is {len(text)} chars, must be 1-700"
-    assert text.strip(), "letter must not be only whitespace"
-    path = os.path.join(out_dir, "entry.txt")
-    # Write byte-exact, no trailing newline: the gate counts every char.
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"wrote {path} ({len(text)} chars)")
+    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    text = LETTER.strip()
+    assert 1 <= len(text) <= 700, f"letter is {len(text)} chars, cap is 700"
+    (out_dir / "entry.txt").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
